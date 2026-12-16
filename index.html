@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Konfirmasi Transfer — Booth-B</title>
+<title>Gabung Klaster — BoothBersama</title>
 <style>
   :root{
     --hijau:#0f7b5f; --hijau-muda:#e6f4ef; --kuning:#f5b301;
@@ -27,111 +27,84 @@
   .btn-outline:hover{background:var(--hijau-muda);}
   .btn-block{width:100%;text-align:center;padding:14px;font-size:1rem;}
 
-  .page-head{padding:52px 0 20px;background:radial-gradient(800px 360px at 85% -10%,#d8f0e8 0%,transparent 60%);}
+  .page-head{padding:52px 0 28px;background:radial-gradient(800px 360px at 85% -10%,#d8f0e8 0%,transparent 60%);}
   .badge{display:inline-flex;align-items:center;gap:8px;background:var(--hijau-muda);color:var(--hijau);padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:16px;}
   .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--kuning);}
-  h1{font-size:2.2rem;letter-spacing:-1.2px;font-weight:800;margin-bottom:8px;}
+  h1{font-size:2.3rem;letter-spacing:-1.2px;font-weight:800;margin-bottom:10px;}
   .page-head p{color:var(--abu);max-width:560px;}
 
-  /* STEPPER */
-  .stepper{display:flex;align-items:center;justify-content:center;gap:8px;margin:24px 0 32px;flex-wrap:wrap;}
-  .step-pill{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--abu);}
-  .step-pill .num{width:26px;height:26px;border-radius:50%;background:#eef2f0;color:var(--abu);display:grid;place-items:center;font-size:.75rem;font-weight:800;}
-  .step-pill.done .num{background:var(--hijau);color:#fff;}
-  .step-pill.done{color:var(--hijau);}
-  .step-pill.active .num{background:var(--kuning);color:#4a3a00;}
-  .step-pill.active{color:#b8860b;}
-  .step-line{width:26px;height:2px;background:#e0eae6;}
-
   /* LAYOUT */
-  .konfirmasi-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;padding:8px 0 64px;}
+  .join-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;padding:36px 0 64px;}
 
-  /* SUCCESS CARD */
-  .success-card{
-    background:linear-gradient(135deg,var(--hijau),#0b5f49);
-    border-radius:22px;padding:32px;color:#fff;margin-bottom:20px;
-    position:relative;overflow:hidden;
+  /* FORM */
+  .form-card{background:#fff;border:1px solid #e8efec;border-radius:22px;padding:28px;box-shadow:0 18px 50px -24px rgba(15,123,95,.25);}
+  .form-card h2{font-size:1.25rem;margin-bottom:4px;}
+  .form-card > p{font-size:.88rem;color:var(--abu);margin-bottom:22px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;}
+  .field label span{color:#e07a5f;}
+  .field input,.field select,.field textarea{
+    width:100%;padding:12px 14px;border:1.5px solid #dfeae6;border-radius:12px;
+    font-size:.92rem;font-family:inherit;color:var(--gelap);background:#fbfdfc;
+    transition:.2s;outline:none;
   }
-  .success-card::before{content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:rgba(245,179,1,.15);}
-  .success-card::after{content:"";position:absolute;bottom:-70px;left:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06);}
-  .success-card .check{
-    width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);
-    display:grid;place-items:center;font-size:1.8rem;margin-bottom:16px;
-    position:relative;z-index:1;
-  }
-  .success-card h2{font-size:1.45rem;margin-bottom:8px;position:relative;z-index:1;}
-  .success-card p{opacity:.88;font-size:.92rem;max-width:420px;position:relative;z-index:1;margin-bottom:18px;}
-  .ref-box{
-    background:rgba(255,255,255,.15);border-radius:14px;padding:14px 18px;
-    display:flex;justify-content:space-between;align-items:center;
-    position:relative;z-index:1;flex-wrap:wrap;gap:10px;
-  }
-  .ref-box small{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;opacity:.85;display:block;}
-  .ref-box b{font-size:1.15rem;letter-spacing:.5px;}
-  .ref-copy{background:#fff;color:var(--hijau);border:none;padding:7px 14px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;}
-  .ref-copy:hover{background:#f0f8f5;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--hijau);background:#fff;box-shadow:0 0 0 3px rgba(15,123,95,.1);}
+  .field small{display:block;font-size:.76rem;color:var(--abu);margin-top:5px;}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 
-  /* DETAIL CARD */
-  .detail-card{background:#fff;border:1px solid #e8efec;border-radius:22px;padding:26px;box-shadow:0 18px 50px -24px rgba(15,123,95,.25);margin-bottom:20px;}
-  .detail-card h2{font-size:1.2rem;margin-bottom:4px;}
-  .detail-card > p{font-size:.88rem;color:var(--abu);margin-bottom:20px;}
-  .d-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #e8efec;font-size:.92rem;gap:12px;}
-  .d-row:last-of-type{border-bottom:none;}
-  .d-row span{color:var(--abu);flex-shrink:0;}
-  .d-row b{color:var(--gelap);text-align:right;}
-
-  .status-pill{
-    display:inline-flex;align-items:center;gap:7px;
-    background:#fdf3d6;color:#b8860b;
-    padding:6px 14px;border-radius:999px;
-    font-size:.78rem;font-weight:700;margin-bottom:16px;
+  /* PILIHAN PORSI */
+  .porsi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:6px;}
+  .porsi-opt{position:relative;}
+  .porsi-opt input{position:absolute;opacity:0;pointer-events:none;}
+  .porsi-opt label{
+    display:block;padding:12px 14px;border:1.5px solid #dfeae6;border-radius:12px;
+    cursor:pointer;transition:.2s;background:#fbfdfc;
   }
-  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:#f5b301;animation:blink 1.4s infinite;}
-  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .porsi-opt label b{display:block;font-size:.92rem;}
+  .porsi-opt label small{font-size:.75rem;color:var(--abu);}
+  .porsi-opt input:checked + label{border-color:var(--hijau);background:var(--hijau-muda);box-shadow:0 0 0 2px rgba(15,123,95,.15);}
+  .porsi-opt label:hover{border-color:var(--hijau);}
 
-  .nominal-box{
-    background:var(--hijau-muda);border-radius:14px;padding:16px 18px;
-    display:flex;justify-content:space-between;align-items:center;margin:16px 0;
+  .checkbox-field{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--abu);margin:18px 0;}
+  .checkbox-field input{width:18px;height:18px;accent-color:var(--hijau);margin-top:2px;flex-shrink:0;}
+
+  /* SUMMARY */
+  .summary-card{
+    background:linear-gradient(160deg,#0f7b5f,#0b5f49);
+    border-radius:22px;padding:26px;color:#fff;position:sticky;top:92px;
   }
-  .nominal-box small{font-size:.76rem;color:var(--abu);display:block;}
-  .nominal-box b{font-size:1.5rem;color:var(--hijau);letter-spacing:-.5px;}
+  .summary-card h3{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .sum-row{display:flex;justify-content:space-between;font-size:.88rem;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.2);}
+  .sum-row:last-of-type{border-bottom:none;}
+  .sum-row b{font-size:1rem;}
+  .sum-big{background:rgba(255,255,255,.15);border-radius:14px;padding:16px;margin:16px 0;text-align:center;}
+  .sum-big small{display:block;font-size:.75rem;opacity:.85;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+  .sum-big strong{font-size:1.8rem;letter-spacing:-.5px;}
+  .summary-card .btn{background:#fff;color:var(--hijau);}
+  .summary-card .btn:hover{background:#f0f8f5;}
+  .sum-note{font-size:.74rem;opacity:.75;margin-top:12px;line-height:1.5;}
 
-  /* TIMELINE */
-  .next-steps{background:#fff;border:1px solid #e8efec;border-radius:22px;padding:26px;}
-  .next-steps h3{font-size:1.05rem;margin-bottom:16px;}
-  .ns-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed #e8efec;align-items:flex-start;}
-  .ns-item:last-child{border-bottom:none;}
-  .ns-icon{width:36px;height:36px;border-radius:11px;background:var(--hijau-muda);color:var(--hijau);display:grid;place-items:center;font-size:1rem;flex-shrink:0;}
-  .ns-item h4{font-size:.92rem;margin-bottom:2px;}
-  .ns-item p{font-size:.82rem;color:var(--abu);}
-  .ns-item.done .ns-icon{background:var(--hijau);color:#fff;}
-  .ns-item.done h4{color:var(--hijau);}
-
-  /* HELP */
-  .help-card{
-    background:#f8fbfa;border:1px solid #e8efec;border-radius:18px;padding:22px;
-    text-align:center;
-  }
-  .help-card h3{font-size:.98rem;margin-bottom:6px;}
-  .help-card p{font-size:.85rem;color:var(--abu);margin-bottom:14px;}
-  .help-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-  .help-actions a{font-size:.82rem;padding:9px 16px;border-radius:999px;font-weight:600;}
-  .wa-btn{background:#25d366;color:#fff;}
-  .email-btn{background:var(--hijau-muda);color:var(--hijau);}
+  /* ALUR */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px;}
+  .step{background:#fff;border:1px solid #e8efec;border-radius:16px;padding:20px;}
+  .step-num{width:32px;height:32px;border-radius:10px;background:var(--hijau-muda);color:var(--hijau);display:grid;place-items:center;font-weight:800;font-size:.85rem;margin-bottom:12px;}
+  .step h4{font-size:.95rem;margin-bottom:4px;}
+  .step p{font-size:.82rem;color:var(--abu);}
 
   .note{margin-top:16px;font-size:.82rem;color:var(--abu);background:#fdf8e8;border-left:3px solid var(--kuning);padding:12px 16px;border-radius:0 10px 10px 0;}
 
   footer{background:var(--gelap);color:#c9d6d1;padding:36px 0 20px;margin-top:20px;font-size:.85rem;text-align:center;}
 
   @media(max-width:900px){
-    .konfirmasi-grid{grid-template-columns:1fr;}
+    .join-grid{grid-template-columns:1fr;}
+    .summary-card{position:static;}
+    .steps{grid-template-columns:1fr 1fr;}
     .nav-links{display:none;}
   }
   @media(max-width:560px){
     h1{font-size:1.8rem;}
-    .success-card,.detail-card,.next-steps{padding:22px;}
-    .stepper{gap:6px;}
-    .step-line{width:14px;}
+    .row-2,.porsi-grid,.steps{grid-template-columns:1fr;}
+    .form-card{padding:22px;}
   }
 </style>
 </head>
@@ -139,170 +112,150 @@
 
 <header>
   <div class="container nav">
-    <a href="index.html" class="logo"><span class="logo-icon">🏪</span> Booth-B</a>
+    <a href="index.html" class="logo"><span class="logo-icon">🏪</span> BoothBersama</a>
     <nav class="nav-links">
       <a href="rencana-usaha.html">Rencana Usaha</a>
       <a href="pertemuan-investor.html">Pertemuan Investor</a>
-      <a href="tentang.html">Tentang</a>
+      <a href="#alur">Alur Pendaftaran</a>
     </nav>
-    <a href="ajukan-porsi.html" class="btn btn-outline">← Kembali</a>
+    <a href="#" class="btn btn-outline">Masuk</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="container">
     <div class="badge"><span class="dot"></span> Klaster Mikro · 8 Investor · 1 Booth</div>
-    <h1>Konfirmasi Transfer Berhasil</h1>
-    <p>Pengajuan porsi modal Anda sudah kami terima. Berikut status dan langkah selanjutnya.</p>
+    <h1>Gabung Jadi Investor Klaster</h1>
+    <p>Isi formulir di bawah untuk mengajukan porsi modal Anda di Booth Kopi Senja. Porsi dan bagi hasil dihitung proporsional.</p>
   </div>
 </div>
 
-<div class="container">
+<div class="container join-grid">
 
-  <!-- STEPPER -->
-  <div class="stepper">
-    <div class="step-pill done"><span class="num">✓</span> Pilih Porsi</div>
-    <div class="step-line"></div>
-    <div class="step-pill done"><span class="num">✓</span> Konfirmasi & Transfer</div>
-    <div class="step-line"></div>
-    <div class="step-pill active"><span class="num">3</span> Verifikasi</div>
-    <div class="step-line"></div>
-    <div class="step-pill"><span class="num">4</span> Resmi Investor</div>
+  <!-- FORM -->
+  <div class="form-card">
+    <h2>Formulir Pendaftaran Investor</h2>
+    <p>Data Anda aman dan hanya digunakan untuk verifikasi klaster.</p>
+
+    <form id="joinForm" onsubmit="return false;">
+
+      <div class="field">
+        <label>Nama Lengkap <span>*</span></label>
+        <input type="text" id="nama" placeholder="Contoh: Andi Pratama" required>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Email <span>*</span></label>
+          <input type="email" id="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="field">
+          <label>No. WhatsApp <span>*</span></label>
+          <input type="tel" id="wa" placeholder="08xx xxxx xxxx" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Pilih Porsi Modal <span>*</span></label>
+        <div class="porsi-grid">
+          <div class="porsi-opt">
+            <input type="radio" name="porsi" id="p1" value="1000000" checked onchange="hitung()">
+            <label for="p1"><b>Rp1.000.000</b><small>Porsi 8,3%</small></label>
+          </div>
+          <div class="porsi-opt">
+            <input type="radio" name="porsi" id="p2" value="1500000" onchange="hitung()">
+            <label for="p2"><b>Rp1.500.000</b><small>Porsi 12,5%</small></label>
+          </div>
+          <div class="porsi-opt">
+            <input type="radio" name="porsi" id="p3" value="2000000" onchange="hitung()">
+            <label for="p3"><b>Rp2.000.000</b><small>Porsi 16,7%</small></label>
+          </div>
+          <div class="porsi-opt">
+            <input type="radio" name="porsi" id="p4" value="3000000" onchange="hitung()">
+            <label for="p4"><b>Rp3.000.000</b><small>Porsi 25,0%</small></label>
+          </div>
+        </div>
+        <small>Atau masukkan nominal lain (minimal Rp500.000):</small>
+        <input type="number" id="custom" placeholder="Nominal custom (opsional)" min="500000" step="100000" style="margin-top:8px;" oninput="hitung()">
+      </div>
+
+      <div class="field">
+        <label>Sumber Dana</label>
+        <select id="sumber">
+          <option>Tabungan pribadi</option>
+          <option>Investasi bersama keluarga</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Catatan / Pertanyaan (opsional)</label>
+        <textarea id="catatan" rows="3" placeholder="Tulis pertanyaan atau catatan untuk pengelola klaster..."></textarea>
+      </div>
+
+      <div class="checkbox-field">
+        <input type="checkbox" id="setuju" required>
+        <label for="setuju">Saya sudah membaca <a href="rencana-usaha.html" style="color:var(--hijau);font-weight:600;">Rencana Usaha</a> dan memahami bahwa investasi mengandung risiko. Saya setuju dengan skema bagi hasil 70:20:10.</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" onclick="kirim()">Ajukan Porsi Modal →</button>
+    </form>
   </div>
 
-  <div class="konfirmasi-grid">
-
-    <!-- KIRI -->
-    <div>
-
-      <!-- SUCCESS CARD -->
-      <div class="success-card">
-        <div class="check">✓</div>
-        <h2>Terima kasih, <span id="sNama">Investor</span>!</h2>
-        <p>Bukti transfer Anda sudah kami terima. Tim klaster akan memverifikasi dalam 1×24 jam dan menghubungi Anda via WhatsApp.</p>
-        <div class="ref-box">
-          <div>
-            <small>Nomor Referensi</small>
-            <b id="refNumber">BB-2025-0001</b>
-          </div>
-          <button class="ref-copy" onclick="copyRef()">Salin</button>
-        </div>
-      </div>
-
-      <!-- DETAIL PENGAJUAN -->
-      <div class="detail-card">
-        <h2>Detail Pengajuan</h2>
-        <p>Ringkasan data yang Anda ajukan.</p>
-
-        <div class="status-pill"><span class="dot"></span> Menunggu Verifikasi</div>
-
-        <div class="d-row"><span>Nama Investor</span><b id="dNama">—</b></div>
-        <div class="d-row"><span>Email</span><b id="dEmail">—</b></div>
-        <div class="d-row"><span>No. WhatsApp</span><b id="dWa">—</b></div>
-        <div class="d-row"><span>Klaster</span><b>Booth Kopi Senja</b></div>
-        <div class="d-row"><span>Porsi Modal</span><b id="dPorsi">8,3%</b></div>
-
-        <div class="nominal-box">
-          <div>
-            <small>Setoran Anda</small>
-            <b id="dSetor">Rp1.000.000</b>
-          </div>
-          <div style="text-align:right;">
-            <small>Proyeksi / bulan</small>
-            <b id="dHasil" style="font-size:1.1rem;">Rp105.000</b>
-          </div>
-        </div>
-
-        <div class="d-row"><span>Waktu Pengajuan</span><b id="dWaktu">—</b></div>
-        <div class="d-row"><span>Bukti Transfer</span><b style="color:var(--hijau);">✓ Terunggah</b></div>
-
-        <div class="note">
-          Simpan nomor referensi <b id="refNumber2">BB-2025-0001</b> untuk keperluan komunikasi dengan tim klaster.
-        </div>
-      </div>
-
-      <!-- LANGKAH SELANJUTNYA -->
-      <div class="next-steps">
-        <h3>Langkah Selanjutnya</h3>
-
-        <div class="ns-item done">
-          <div class="ns-icon">✓</div>
-          <div>
-            <h4>Pengajuan & Bukti Transfer Diterima</h4>
-            <p>Selesai — <span id="waktuSelesai">baru saja</span></p>
-          </div>
-        </div>
-
-        <div class="ns-item">
-          <div class="ns-icon">📲</div>
-          <div>
-            <h4>Verifikasi oleh Tim Klaster</h4>
-            <p>Tim akan menghubungi via WhatsApp dalam 1×24 jam untuk konfirmasi data.</p>
-          </div>
-        </div>
-
-        <div class="ns-item">
-          <div class="ns-icon">📝</div>
-          <div>
-            <h4>Tanda Tangan Perjanjian Digital</h4>
-            <p>Setelah verifikasi, Anda menerima perjanjian digital untuk ditandatangani.</p>
-          </div>
-        </div>
-
-        <div class="ns-item">
-          <div class="ns-icon">🎉</div>
-          <div>
-            <h4>Resmi Jadi Investor Klaster</h4>
-            <p>Porsi tercatat, laporan bulanan dikirim, dan Anda diundang ke pertemuan investor.</p>
-          </div>
-        </div>
-      </div>
-
+  <!-- SUMMARY -->
+  <div class="summary-card">
+    <h3>📊 Ringkasan Porsi Anda</h3>
+    <div class="sum-row"><span>Total modal klaster</span><b>Rp12.000.000</b></div>
+    <div class="sum-row"><span>Porsi modal Anda</span><b id="sumPorsi">8,3%</b></div>
+    <div class="sum-row"><span>Setoran Anda</span><b id="sumSetor">Rp1.000.000</b></div>
+    <div class="sum-big">
+      <small>Proyeksi bagi hasil / bulan</small>
+      <strong id="sumHasil">Rp105.000</strong>
     </div>
-
-    <!-- KANAN -->
-    <div>
-
-      <!-- RINGKASAN KLASTER -->
-      <div class="detail-card">
-        <h2>Klaster Mikro</h2>
-        <p>Informasi klaster yang Anda ikuti.</p>
-        <div class="d-row"><span>Nama Klaster</span><b>Booth Kopi Senja</b></div>
-        <div class="d-row"><span>Lokasi</span><b>Malioboro, Yogyakarta</b></div>
-        <div class="d-row"><span>Total Modal</span><b>Rp12.000.000</b></div>
-        <div class="d-row"><span>Jumlah Investor</span><b>8 orang</b></div>
-        <div class="d-row"><span>Skema Bagi Hasil</span><b>70 : 20 : 10</b></div>
-        <div class="d-row"><span>Proyeksi Laba</span><b>Rp1.800.000/bln</b></div>
-        <div class="d-row"><span>Estimasi Balik Modal</span><b>±10 bulan</b></div>
-      </div>
-
-      <!-- BANTUAN -->
-      <div class="help-card" style="margin-bottom:20px;">
-        <h3>💬 Butuh Bantuan?</h3>
-        <p>Tim klaster siap membantu Anda selama proses verifikasi.</p>
-        <div class="help-actions">
-          <a href="https://wa.me/6281234567890" class="wa-btn" target="_blank">WhatsApp</a>
-          <a href="mailto:halo@booth-b.id" class="email-btn">Email</a>
-        </div>
-      </div>
-
-      <!-- AKSI -->
-      <div class="detail-card">
-        <h2>Aksi Cepat</h2>
-        <p>Pantau atau lanjutkan proses Anda.</p>
-        <a href="pertemuan-investor.html" class="btn btn-primary btn-block" style="margin-bottom:10px;">Lihat Pertemuan Investor →</a>
-        <a href="rencana-usaha.html" class="btn btn-outline btn-block" style="margin-bottom:10px;">Baca Rencana Usaha</a>
-        <a href="gabung.html" class="btn btn-outline btn-block">Kembali ke Halaman Gabung</a>
-      </div>
-
-    </div>
-
+    <div class="sum-row"><span>Proyeksi / tahun</span><b id="sumTahun">Rp1.260.000</b></div>
+    <div class="sum-row"><span>Estimasi balik modal</span><b>±10 bulan</b></div>
+    <a href="#" class="btn btn-block" style="margin-top:16px;" onclick="kirim();return false;">Konfirmasi & Lanjut Verifikasi</a>
+    <p class="sum-note">*Proyeksi berdasarkan laba bersih Rp1.800.000/bulan dengan porsi investor 70%. Angka aktual mengikuti laporan penjualan.</p>
   </div>
+
 </div>
+
+<!-- ALUR -->
+<section id="alur" style="background:#f8fbfa;padding:56px 0;">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto 28px;">
+      <h2 style="font-size:1.6rem;letter-spacing:-.8px;font-weight:800;margin-bottom:8px;">Alur Setelah Anda Mendaftar</h2>
+      <p style="color:var(--abu);font-size:.95rem;">Empat langkah sederhana sampai Anda resmi jadi investor klaster.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Ajukan Porsi</h4>
+        <p>Isi formulir dan pilih nominal setoran Anda.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Verifikasi Data</h4>
+        <p>Tim klaster menghubungi via WhatsApp dalam 1×24 jam.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Transfer & Perjanjian</h4>
+        <p>Setor modal ke rekening bersama, tanda tangan perjanjian digital.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Resmi Jadi Investor</h4>
+        <p>Terima laporan bulanan dan bagi hasil otomatis.</p>
+      </div>
+    </div>
+    <div class="note">Kuota klaster mikro hanya untuk 8 investor. Porsi yang tersisa: <b style="color:var(--hijau)">3 slot</b> (setoran Rp1jt–3jt).</div>
+  </div>
+</section>
 
 <footer>
   <div class="container">
-    © 2026 Booth-B · Klaster Mikro 8 Investor · Booth Kopi Senja
+    © 2026 BoothBersama · Klaster Mikro 8 Investor · Booth Kopi Senja
   </div>
 </footer>
 
@@ -315,83 +268,44 @@
     return 'Rp' + Math.round(n).toLocaleString('id-ID');
   }
 
-  function generateRef(){
-    const now = new Date();
-    const y = now.getFullYear();
-    const rand = Math.floor(1000 + Math.random() * 9000);
-    return 'BB-' + y + '-' + rand;
-  }
+  function hitung(){
+    let nominal = 0;
+    const radios = document.querySelectorAll('input[name="porsi"]');
+    radios.forEach(r => { if(r.checked) nominal = parseInt(r.value); });
 
-  function formatWaktu(iso){
-    const d = new Date(iso);
-    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-    const tgl = d.getDate();
-    const bln = bulan[d.getMonth()];
-    const thn = d.getFullYear();
-    const jam = String(d.getHours()).padStart(2,'0');
-    const mnt = String(d.getMinutes()).padStart(2,'0');
-    return tgl + ' ' + bln + ' ' + thn + ', ' + jam + '.' + mnt + ' WIB';
-  }
-
-  function loadData(){
-    let pengajuan = { nama:'Andi Pratama', email:'andi@email.com', wa:'0812-3456-7890', setoran:1000000 };
-    let status = null;
-
-    try{
-      const p = localStorage.getItem('boothb_pengajuan');
-      if(p) pengajuan = JSON.parse(p);
-      const s = localStorage.getItem('boothb_status');
-      if(s) status = JSON.parse(s);
-    }catch(e){}
-
-    const nama = pengajuan.nama || 'Investor';
-    const nominal = parseInt(pengajuan.setoran) || 1000000;
-    const porsi = (nominal / TOTAL_MODAL) * 100;
-    const hasilBulan = (nominal / TOTAL_MODAL) * LABA_BERSIH * PORSI_INVESTOR;
-
-    // Nomor referensi: pakai yang tersimpan atau generate baru
-    let ref = status && status.ref ? status.ref : generateRef();
-    let waktu = status && status.waktu ? status.waktu : new Date().toISOString();
-
-    // Simpan status jika belum ada
-    if(!status){
-      try{
-        localStorage.setItem('boothb_status', JSON.stringify({
-          nama: nama,
-          nominal: nominal,
-          ref: ref,
-          status: 'menunggu_verifikasi',
-          waktu: waktu
-        }));
-      }catch(e){}
+    const custom = parseInt(document.getElementById('custom').value);
+    if(!isNaN(custom) && custom >= 500000){
+      nominal = custom;
     }
 
-    // Isi teks
-    document.getElementById('sNama').textContent = nama;
-    document.getElementById('dNama').textContent = nama;
-    document.getElementById('dEmail').textContent = pengajuan.email || '—';
-    document.getElementById('dWa').textContent = pengajuan.wa || '—';
-    document.getElementById('dPorsi').textContent = porsi.toFixed(1).replace('.', ',') + '%';
-    document.getElementById('dSetor').textContent = formatRupiah(nominal);
-    document.getElementById('dHasil').textContent = formatRupiah(hasilBulan);
-    document.getElementById('dWaktu').textContent = formatWaktu(waktu);
-    document.getElementById('refNumber').textContent = ref;
-    document.getElementById('refNumber2').textContent = ref;
-    document.getElementById('waktuSelesai').textContent = formatWaktu(waktu);
+    const porsi = (nominal / TOTAL_MODAL) * 100;
+    const hasilBulan = (nominal / TOTAL_MODAL) * LABA_BERSIH * PORSI_INVESTOR;
+    const hasilTahun = hasilBulan * 12;
 
-    window.__ref = ref;
+    document.getElementById('sumPorsi').textContent = porsi.toFixed(1).replace('.', ',') + '%';
+    document.getElementById('sumSetor').textContent = formatRupiah(nominal);
+    document.getElementById('sumHasil').textContent = formatRupiah(hasilBulan);
+    document.getElementById('sumTahun').textContent = formatRupiah(hasilTahun);
   }
 
-  function copyRef(){
-    const ref = window.__ref || 'BB-2025-0000';
-    navigator.clipboard.writeText(ref).then(()=>{
-      alert('Nomor referensi disalin: ' + ref);
-    }).catch(()=>{
-      alert('Salin manual: ' + ref);
-    });
+  function kirim(){
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const wa = document.getElementById('wa').value.trim();
+    const setuju = document.getElementById('setuju').checked;
+
+    if(!nama || !email || !wa){
+      alert('Mohon lengkapi nama, email, dan nomor WhatsApp.');
+      return;
+    }
+    if(!setuju){
+      alert('Anda harus menyetujui syarat dan risiko investasi.');
+      return;
+    }
+    alert('Terima kasih, ' + nama + '! Pengajuan porsi Anda sudah kami terima. Tim klaster akan menghubungi via WhatsApp dalam 1×24 jam.');
   }
 
-  loadData();
+  hitung();
 </script>
 
 </body>
