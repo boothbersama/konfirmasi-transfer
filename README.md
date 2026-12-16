@@ -1,2 +1,2 @@
-# Gabung
+# Konfirmasi transfer 
 Bergabung jadi investor 
