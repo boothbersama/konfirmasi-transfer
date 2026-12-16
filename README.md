@@ -1,0 +1,2 @@
+# Gabung
+Bergabung jadi investor 
